@@ -1,0 +1,1 @@
+const LG_DEMOS_INLINE=[['Estudante','SO-123','000-000-EST','student'],['Professor','SO-123','000-000-PRO','teacher'],['Instituição','SO-123','000-000-INS','inst'],['Responsável','SO-123','000-000-RES','family'],['Admin NEWCLASS','SO-123','000-000-ADM','admin']];

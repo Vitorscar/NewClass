@@ -1,0 +1,3 @@
+/* NOTIFICAÇÕES e PERFIL */
+VW.teacher.notif=()=>`<div class="card"><h3>Notificações <span class="btn sm gh" onclick="D.tn=[];draw()">Marcar como lidas</span></h3>${D.tn.map(n=>`<div class="row"><div>🔔</div><div class="gr">${n[0]}<small>${n[1]}</small></div></div>`).join('')||empty('Você está em dia.')}</div>`;
+VW.teacher.perfil=TB([['Dados',()=>`<div class="card"><h3>Prof. Carlos Lima <span class="btn sm gh" onclick="toast('Dados atualizados (simulação)')">Editar</span></h3><p class="sub">Matemática · 4 turmas · CEMSO</p>${tbl(['Campo','Valor'],[['E-mail institucional','carlos.lima@cemso.edu'],['Disciplinas','Matemática'],['Turmas','3º A, 3º B, 3º C, 2º B'],['Plantão','Seg 14–15h · Qua 13–14h · Sex 15–16h']])}</div>`],['Preferências',pref]]);

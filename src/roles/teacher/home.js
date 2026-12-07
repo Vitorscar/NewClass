@@ -1,0 +1,8 @@
+/* HOME: histórias das turmas + resumo + próximas atividades */
+VW.teacher.home=()=>{const p=D.subs.filter(s=>s.st=='entregue').length,q=D.q.filter(x=>!x.r).length;return `<div class="stories">${TU.map(t=>`<div onclick="goT('${t[0]}','Visão geral')"><div class="ring"><i>${t[0]}</i></div>${t[0]}</div>`).join('')}</div>
+<h2 style="margin:4px 0">Bom dia, professor!</h2><p class="sub" style="margin:0 0 14px">Aqui está o resumo da sua rotina.</p>
+<div class="grid g3" style="grid-template-columns:repeat(3,1fr)">${[[TU.length,'Turmas',"go('turmas')"],[p,'Correções',"go('corr')"],[2,'Aulas hoje',"go('agenda')"]].map(x=>`<div class="card" style="text-align:center;cursor:pointer;padding:12px" onclick="${x[2]}"><b style="font-size:26px">${x[0]}</b><div class="sub">${x[1]}</div></div>`).join('')}</div>
+<h3 style="margin:18px 0 8px;display:flex;justify-content:space-between">Próximas atividades <a href="#" style="color:var(--pr);font-size:13px" onclick="go('corr');return false">Ver todas</a></h3>
+<div class="card row click" style="margin-bottom:10px" onclick="go('corr')"><div class="igc">${ic('check-circle')}</div><div class="gr"><b>Matemática • 3º Ano B</b><small>Correção de atividades pendentes</small></div>${chip('wn',p+' entregas')}</div>
+<div class="card row click" style="margin-bottom:10px" onclick="goT('2º B','Visão geral')"><div class="igc">${ic('clock')}</div><div class="gr"><b>Matemática • 2º Ano B</b><small>Próxima aula às 10:30</small></div></div>
+<div class="card row click" onclick="go('connect')"><div class="igc">${ic('help-circle')}</div><div class="gr"><b>Dúvidas dos estudantes</b><small>Fila de perguntas do plantão</small></div>${chip(q?'wn':'ok',q+' abertas')}</div>`};

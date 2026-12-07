@@ -1,0 +1,6 @@
+/* Responsável */
+const K=[['Ana Souza','3º B'],['Pedro Souza','6º A']],fh=VW.family.home;
+VW.family.home=()=>{const k=S.kid||0;return `<div class="chk" style="margin-bottom:12px">${K.map((x,i)=>`<span class="btn sm ${k==i?'':'gh'}" onclick="S.kid=${i};draw()">${x[0]}</span>`).join('')}</div>`+(k==1?`<div class="card"><b style="font-size:17px">Pedro Souza</b> ${chip('ok','Vinculado')}<br><span class="sub">CEMSO · 6º A · Tarde</span></div><div class="grid g4" style="margin-top:14px">${stat('✅','#d9f5e6',8,'Entregues')}${stat('⏳','#fdecc8',2,'Pendentes')}${stat('📅','#eeecff','02/12','Próxima avaliação')}${stat('📈','#dff3ff','8,4','Média')}</div>`:fh())};
+VW.family.est=()=>`<div class="grid g3">${K.map((x,i)=>`<div class="card"><h3>${x[0]} ${chip('ok','Vinculado')}</h3><p class="sub">${x[1]} · CEMSO</p><span class="btn sm ${(S.kid||0)==i?'':'gh'}" onclick="S.kid=${i};go('home')">${(S.kid||0)==i?'Selecionado':'Acompanhar'}</span></div>`).join('')}</div><p class="sub">Vínculos validados pela escola.</p>`;
+VW.family.acomp=TB([['Atividades',VW.family.atv],['Desempenho',VW.family.prog],['Entrada',VW.family.entrada]]);
+VW.family.perfil=TB([['Perfil',()=>`<div class="card"><h3>Mariana Souza</h3><p class="sub">Responsável por ${K.length} estudantes · CEMSO</p></div>`],['Notificações',notifs],['Preferências',pref]]);

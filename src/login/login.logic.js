@@ -1,0 +1,4 @@
+function formatLoginCIE(v){const x=v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);return x.length>6?x.slice(0,3)+'-'+x.slice(3,6)+'-'+x.slice(6):x.length>3?x.slice(0,3)+'-'+x.slice(3):x}
+function loginError(msg){const e=$('#lge'),m=$('#lgm');if(e&&m){m.textContent=msg;e.classList.add('on')}}
+function fillLoginDemo(i){const d=LG_DEMOS_INLINE[i];if(!d)return;$('#lgc').value=d[1];$('#lgcie').value=d[2];$('#lgp').value='newclass';$('#lgerr')?.classList.remove('on');$('#lge').classList.remove('on')}
+function loginSubmit(e){e.preventDefault();const school=$('#lgc').value.trim().toUpperCase(),cie=formatLoginCIE($('#lgcie').value),pw=$('#lgp').value,d=LG_DEMOS_INLINE.find(x=>x[1]==school&&x[2]==cie);if(!school||!cie||!pw)return loginError('Preencha código da escola, CIE e senha.');if(!d||pw!='newclass')return loginError('Dados inválidos. Use um dos acessos de demonstração ou configure a autenticação do projeto.');S.login=0;S.role=d[3];S.v='home';S.p=null;draw()}
